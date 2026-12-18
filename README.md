@@ -1,17 +1,30 @@
-# todo_app
+# My To-Do List App
 
-A new Flutter project.
+## About the Project
+This is a To-Do List app I built using Flutter. The main idea behind this project is to make it easier to organize daily tasks, keep track of deadlines, and manage what needs to be done.
 
-## Getting Started
+## What Can You Do With It?
+- Add tasks with a title and description.
+- Edit tasks whenever you need to make changes.
+- Delete tasks, with an option to undo the deletion.
+- Mark tasks as completed.
+- Set deadlines with dates and times.
+- Choose a priority for each task (High, Medium, or Low).
+- Open a task to see more details.
+- See newly added tasks at the top of the list.
 
-This project is a starting point for a Flutter application.
+## Technologies I Used
+- **Flutter & Dart:** Used to build the application.
+- **Riverpod:** Used to manage the app's state.
+- **GoRouter:** Used to handle navigation between screens.
 
-A few resources to get you started if this is your first Flutter project:
+## How the Project Is Organized
+I divided the project into different folders to keep the code organized and easier to understand.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- `app/` – Contains the app theme and navigation setup.
+- `domain/` – Contains the Todo model.
+- `features/todos/presentation/` – Contains the screens and user interface.
+- `features/todos/providers/` – Handles task data and state management.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## AI Usage
+I used AI as a learning and development assistant during this project. It helped me understand some concepts, find and fix errors, and improve parts of the code. I also tested the application and worked through the implementation to understand how everything works.

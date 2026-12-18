@@ -11,11 +11,15 @@ class TodoListNotifier extends Notifier<List<Todo>> {
   void addTodo({
     required String title,
     String description = '',
+    DateTime? dueDateTime,
+    TodoPriority priority = TodoPriority.medium,
   }) {
     final newTodo = Todo(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
       description: description,
+      dueDateTime: dueDateTime,
+      priority: priority,
     );
 
     state = [newTodo, ...state];
@@ -37,6 +41,9 @@ class TodoListNotifier extends Notifier<List<Todo>> {
     String id, {
     required String title,
     required String description,
+    DateTime? dueDateTime,
+    required TodoPriority priority,
+    bool clearDueDateTime = false,
   }) {
     state = [
       for (final todo in state)
@@ -44,6 +51,9 @@ class TodoListNotifier extends Notifier<List<Todo>> {
           todo.copyWith(
             title: title,
             description: description,
+            dueDateTime: dueDateTime,
+            priority: priority,
+            clearDueDateTime: clearDueDateTime,
           )
         else
           todo,
@@ -55,12 +65,12 @@ class TodoListNotifier extends Notifier<List<Todo>> {
     state = state.where((todo) => todo.id != id).toList();
   }
 
+  // Restore a deleted task
   void restoreTodo(Todo todo) {
     state = [todo, ...state];
   }
 }
 
-final todoProvider =
-    NotifierProvider<TodoListNotifier, List<Todo>>(
+final todoProvider = NotifierProvider<TodoListNotifier, List<Todo>>(
   TodoListNotifier.new,
 );
