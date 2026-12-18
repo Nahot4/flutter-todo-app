@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/todo.dart';
+import 'package:todo_app/domain/todo.dart';
 
 class TodoListNotifier extends Notifier<List<Todo>> {
   @override
@@ -53,6 +53,10 @@ class TodoListNotifier extends Notifier<List<Todo>> {
   // Delete a task
   void deleteTodo(String id) {
     state = state.where((todo) => todo.id != id).toList();
+  }
+
+  void restoreTodo(Todo todo) {
+    state = [todo, ...state];
   }
 }
 

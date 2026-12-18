@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../providers/todo_provider.dart';
+import 'package:todo_app/features/todos/providers/todo_provider.dart';
 
 class DetailsScreen extends ConsumerWidget {
   final String todoId;

@@ -2,21 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../providers/todo_provider.dart';
-import '../models/todo.dart';
+import 'package:todo_app/features/todos/providers/todo_provider.dart';
+import 'package:todo_app/domain/todo.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  void _showTodoDialog(BuildContext context, WidgetRef ref) {
-    final titleController = TextEditingController();
-    final descriptionController = TextEditingController();
+  void _showTodoDialog(BuildContext context, WidgetRef ref, {Todo? todo}) {
+    final titleController = TextEditingController(text: todo?.title ?? '');
+
+    final descriptionController = TextEditingController(
+      text: todo?.description ?? '',
+    );
 
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Add New Task'),
+          title: Text(todo == null ? 'Add New Task' : 'Edit Task'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -40,21 +43,33 @@ class HomeScreen extends ConsumerWidget {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pop(dialogContext),
               child: const Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () {
                 if (titleController.text.trim().isEmpty) return;
 
-                ref.read(todoProvider.notifier).addTodo(
-                      title: titleController.text.trim(),
-                      description: descriptionController.text.trim(),
-                    );
+                if (todo == null) {
+                  ref
+                      .read(todoProvider.notifier)
+                      .addTodo(
+                        title: titleController.text.trim(),
+                        description: descriptionController.text.trim(),
+                      );
+                } else {
+                  ref
+                      .read(todoProvider.notifier)
+                      .updateTodo(
+                        todo.id,
+                        title: titleController.text.trim(),
+                        description: descriptionController.text.trim(),
+                      );
+                }
 
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
               },
-              child: const Text('Add Task'),
+              child: Text(todo == null ? 'Add Task' : 'Save Changes'),
             ),
           ],
         );
@@ -106,11 +121,36 @@ class HomeScreen extends ConsumerWidget {
                     subtitle: todo.description.isNotEmpty
                         ? Text(todo.description)
                         : null,
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () {
-                        ref.read(todoProvider.notifier).deleteTodo(todo.id);
-                      },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.edit_outlined),
+                          onPressed: () {
+                            _showTodoDialog(context, ref, todo: todo);
+                          },
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          onPressed: () {
+                            ref.read(todoProvider.notifier).deleteTodo(todo.id);
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('"${todo.title}" deleted'),
+                                action: SnackBarAction(
+                                  label: 'UNDO',
+                                  onPressed: () {
+                                    ref
+                                        .read(todoProvider.notifier)
+                                        .restoreTodo(todo);
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
                     ),
                     onTap: () {
                       context.push('/details/${todo.id}');

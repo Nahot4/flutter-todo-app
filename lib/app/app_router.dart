@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 
-import '../screens/home_screen.dart';
-import '../screens/details_screen.dart';
+import 'package:todo_app/features/todos/presentation/home_screen.dart';
+import 'package:todo_app/features/todos/presentation/details_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
